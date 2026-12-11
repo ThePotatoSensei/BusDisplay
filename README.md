@@ -11,7 +11,8 @@
   <img alt="Screen" src="https://img.shields.io/badge/screen-4.3%E2%80%B3%20480%C3%97272%20touch-2c3e91?style=flat-square">
   <img alt="Arduino core" src="https://img.shields.io/badge/arduino--esp32-2.0.17-00878F?style=flat-square">
   <img alt="Data" src="https://img.shields.io/badge/data-transport.opendata.ch-555?style=flat-square">
-  <img alt="Version" src="https://img.shields.io/badge/firmware-2.8.1-eb0000?style=flat-square">
+  <img alt="Version" src="https://img.shields.io/badge/firmware-2.9.0-eb0000?style=flat-square">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
 </p>
 
 ---
@@ -173,3 +174,7 @@ The display reads [`version.json`](version.json) in this repository. When the ve
 - Departures come from the free [transport.opendata.ch](https://transport.opendata.ch) API by Opendata.ch, with the [search.ch timetable API](https://search.ch/timetable/api/help.html) as a backup. Both are free services shared by many apps, so please don't set the refresh faster than you need.
 - This is a personal project. It is not affiliated with SBB CFF FFS, search.ch or any transport company; the blue theme is simply inspired by Swiss station boards.
 - Built with [GFX Library for Arduino](https://github.com/moononournation/Arduino_GFX), [U8g2](https://github.com/olikraus/u8g2) fonts and [ArduinoJson](https://arduinojson.org).
+
+## License
+
+[MIT](LICENSE) © 2026 Filippo Cei
