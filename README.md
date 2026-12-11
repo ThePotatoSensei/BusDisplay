@@ -173,3 +173,7 @@ The display reads [`version.json`](version.json) in this repository. When the ve
 - Departures come from the free [transport.opendata.ch](https://transport.opendata.ch) API by Opendata.ch, with the [search.ch timetable API](https://search.ch/timetable/api/help.html) as a backup. Both are free services shared by many apps, so please don't set the refresh faster than you need.
 - This is a personal project. It is not affiliated with SBB CFF FFS, search.ch or any transport company; the blue theme is simply inspired by Swiss station boards.
 - Built with [GFX Library for Arduino](https://github.com/moononournation/Arduino_GFX), [U8g2](https://github.com/olikraus/u8g2) fonts and [ArduinoJson](https://arduinojson.org).
+
+## License
+
+MIT, see [LICENSE](LICENSE). The libraries it is built with (GFX Library for Arduino, U8g2, ArduinoJson) keep their own licenses.
