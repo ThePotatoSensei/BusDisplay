@@ -1,6 +1,6 @@
-   {
-     "version": "2.9.0",
-     "url": "BusDisplay43.ino.bin",
-     "board": "jc4827w543",
-     "notes": "First upload"
-   }
+{
+  "version": "2.10.0",
+  "url": "BusDisplay43.ino.bin",
+  "board": "jc4827w543",
+  "notes": "Cancelled trips shown in red; search.ch is now the main data source"
+}
