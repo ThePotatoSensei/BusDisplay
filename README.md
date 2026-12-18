@@ -10,8 +10,8 @@
   <img alt="ESP32-S3" src="https://img.shields.io/badge/ESP32--S3-8%20MB%20PSRAM-23784A?style=flat-square">
   <img alt="Screen" src="https://img.shields.io/badge/screen-4.3%E2%80%B3%20480%C3%97272%20touch-2c3e91?style=flat-square">
   <img alt="Arduino core" src="https://img.shields.io/badge/arduino--esp32-2.0.17-00878F?style=flat-square">
-  <img alt="Data" src="https://img.shields.io/badge/data-transport.opendata.ch-555?style=flat-square">
-  <img alt="Version" src="https://img.shields.io/badge/firmware-2.9.0-eb0000?style=flat-square">
+  <img alt="Data" src="https://img.shields.io/badge/data-search.ch%20%7C%20transport.opendata.ch-555?style=flat-square">
+  <img alt="Version" src="https://img.shields.io/badge/firmware-2.10.0-eb0000?style=flat-square">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
 </p>
 
@@ -33,6 +33,15 @@ account, no cloud.
 <tr>
 <td><b>The board.</b> Line, destination, delay and minutes to go. Your favourite bus is pinned on top with a bar on the left.</td>
 <td><b>Follow a bus.</b> Double-tap a departure and it fills the screen until it has left, with the time it arrives underneath.</td>
+</tr>
+</table>
+
+**Cancelled trips** stay on the board like at the station: struck through, with the timetable time and a red tag. A cancelled favourite stays pinned so you know not to wait for it, and a bus you're following says so in big.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/img/display-cancelled.png" alt="Cancelled trips on the board"></td>
+<td width="50%"><img src="docs/img/display-cancelled-follow.png" alt="Followed bus cancelled"></td>
 </tr>
 </table>
 
@@ -107,7 +116,7 @@ Dark mode is the default; there's a switch in the header.
 
 **Departures**
 - Up to 6 stops, each with its own line, direction and walking-time filters
-- Real-time delays
+- Real-time delays, and cancelled trips shown in red
 - The stop on screen refreshes as often as you set (30 s or more); the others at least every minute
 - Dimmed or off: every 2 minutes, and the stop on screen updates the moment the display turns on
 - Scroll to later departures, up to 30 per stop
@@ -124,7 +133,7 @@ Dark mode is the default; there's a switch in the header.
 <tr><td valign="top">
 
 **Keeps working**
-- If transport.opendata.ch is down, it switches to search.ch and back again later
+- If search.ch is down or its daily allowance runs low, it switches to transport.opendata.ch and back again later
 - Gives up on a dead connection within seconds instead of minutes, so the web page doesn't freeze
 - Reconnects WiFi after 15 min without data, restarts after an hour
 - Keeps the clock through a restart, so a screen that should be off stays off
@@ -149,8 +158,8 @@ flowchart LR
     Phone([Phone or laptop]) -->|web page, login| D
     D[BusDisplay<br/>ESP32-S3 + 4.3″ touch]
   end
-  D -->|departures| API[(transport.opendata.ch)]
-  D -.->|backup| B[(search.ch)]
+  D -->|departures + cancellations| B[(search.ch)]
+  D -.->|backup| API[(transport.opendata.ch)]
   D -->|every 6 h| GH[version.json<br/>in this repo]
   GH -->|new version| BIN[BusDisplay43.ino.bin]
 ```
@@ -171,7 +180,8 @@ The display reads [`version.json`](version.json) in this repository. When the ve
 
 ## Data and credits
 
-- Departures come from the free [transport.opendata.ch](https://transport.opendata.ch) API by Opendata.ch, with the [search.ch timetable API](https://search.ch/timetable/api/help.html) as a backup. Both are free services shared by many apps, so please don't set the refresh faster than you need.
+- Departures come from the free [search.ch timetable API](https://search.ch/timetable/api/help.html), the only one of the two that reports cancelled trips, with [transport.opendata.ch](https://transport.opendata.ch) by Opendata.ch as a backup. search.ch allows 10,080 departure boards a day; the display stays below 9,000 and switches to the backup for the rest of the day if it gets there. Both are free services shared by many apps, so please don't set the refresh faster than you need.
+- search.ch doesn't document how it marks a cancelled trip. The display reads an `X` in the delay field (the same thing other apps rely on); if that ever changes, cancelled trips simply look like normal departures again.
 - This is a personal project. It is not affiliated with SBB CFF FFS, search.ch or any transport company; the blue theme is simply inspired by Swiss station boards.
 - Built with [GFX Library for Arduino](https://github.com/moononournation/Arduino_GFX), [U8g2](https://github.com/olikraus/u8g2) fonts and [ArduinoJson](https://arduinojson.org).
 
