@@ -10,8 +10,8 @@
   <img alt="ESP32-S3" src="https://img.shields.io/badge/ESP32--S3-8%20MB%20PSRAM-23784A?style=flat-square">
   <img alt="Screen" src="https://img.shields.io/badge/screen-4.3%E2%80%B3%20480%C3%97272%20touch-2c3e91?style=flat-square">
   <img alt="Arduino core" src="https://img.shields.io/badge/arduino--esp32-2.0.17-00878F?style=flat-square">
-  <img alt="Data" src="https://img.shields.io/badge/data-search.ch%20%7C%20transport.opendata.ch-555?style=flat-square">
-  <img alt="Version" src="https://img.shields.io/badge/firmware-2.10.0-eb0000?style=flat-square">
+  <img alt="Data" src="https://img.shields.io/badge/data-transport.opendata.ch-555?style=flat-square">
+  <img alt="Version" src="https://img.shields.io/badge/firmware-2.10.1-eb0000?style=flat-square">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
 </p>
 
@@ -133,7 +133,7 @@ Dark mode is the default; there's a switch in the header.
 <tr><td valign="top">
 
 **Keeps working**
-- If search.ch is down or its daily allowance runs low, it switches to transport.opendata.ch and back again later
+- If transport.opendata.ch is down, it switches to search.ch for 30 minutes, then tries again
 - Gives up on a dead connection within seconds instead of minutes, so the web page doesn't freeze
 - Reconnects WiFi after 15 min without data, restarts after an hour
 - Keeps the clock through a restart, so a screen that should be off stays off
@@ -158,8 +158,8 @@ flowchart LR
     Phone([Phone or laptop]) -->|web page, login| D
     D[BusDisplay<br/>ESP32-S3 + 4.3″ touch]
   end
-  D -->|departures + cancellations| B[(search.ch)]
-  D -.->|backup| API[(transport.opendata.ch)]
+  D -->|departures, delays, cancellations| API[(transport.opendata.ch)]
+  D -.->|backup| B[(search.ch)]
   D -->|every 6 h| GH[version.json<br/>in this repo]
   GH -->|new version| BIN[BusDisplay43.ino.bin]
 ```
@@ -180,8 +180,7 @@ The display reads [`version.json`](version.json) in this repository. When the ve
 
 ## Data and credits
 
-- Departures come from the free [search.ch timetable API](https://search.ch/timetable/api/help.html), the only one of the two that reports cancelled trips, with [transport.opendata.ch](https://transport.opendata.ch) by Opendata.ch as a backup. search.ch allows 10,080 departure boards a day; the display stays below 9,000 and switches to the backup for the rest of the day if it gets there. Both are free services shared by many apps, so please don't set the refresh faster than you need.
-- search.ch doesn't document how it marks a cancelled trip. The display reads an `X` in the delay field (the same thing other apps rely on); if that ever changes, cancelled trips simply look like normal departures again.
+- Departures come from the free [transport.opendata.ch](https://transport.opendata.ch) API by Opendata.ch, which answers from the national timetable and real-time data (the same delays and cancellations as the SBB app). The [search.ch timetable API](https://search.ch/timetable/api/help.html) is the backup; it doesn't report cancellations, and the display stays below its daily limit. Both are free services shared by many apps, so please don't set the refresh faster than you need.
 - This is a personal project. It is not affiliated with SBB CFF FFS, search.ch or any transport company; the blue theme is simply inspired by Swiss station boards.
 - Built with [GFX Library for Arduino](https://github.com/moononournation/Arduino_GFX), [U8g2](https://github.com/olikraus/u8g2) fonts and [ArduinoJson](https://arduinojson.org).
 
