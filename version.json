@@ -1,6 +1,6 @@
 {
-  "version": "2.10.0",
+  "version": "2.10.1",
   "url": "BusDisplay43.ino.bin",
   "board": "jc4827w543",
-  "notes": "Cancelled trips shown in red; search.ch is now the main data source"
+  "notes": "Cancelled trips from the national real-time data (transport.opendata.ch); search.ch only as backup"
 }
